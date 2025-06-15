@@ -8,6 +8,12 @@ To make it easy for you to get started with GitLab, here's a list of recommended
 
 Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
+## Contributing
+
+We welcome contributions to this project! Please see our [contribution guidelines](CONTRIBUTING.md) for more information.
+
+All contributors are expected to abide by our [Code of Conduct](CONDUCT.md).
+
 ## Add your files
 
 - [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
