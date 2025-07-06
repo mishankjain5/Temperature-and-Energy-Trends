@@ -10,6 +10,11 @@ The diagram below summarizes the end-to-end data analysis process in terms of co
 
 ![UML Activity Diagram](Activity_Diagram.drawio.png)
 
+### Workflow Implementation Details
+
+This table maps each operation node from the workflow diagram to its inputs, outputs, and implementation used for analyzing the relationship between climate and energy consumption.
+
+![Workflow Implementation](<Workflow Table.png>)
 
 ## Non-Functional Requirements
 
