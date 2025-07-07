@@ -24,7 +24,7 @@ def fetch_climate_data(output_dir):
         "air_temperature_mean/regional_averages_tm_{:02d}.txt"
     )
 
-    raw_dir = os.path.join(output_dir, "raw")
+    raw_dir = output_dir
     os.makedirs(raw_dir, exist_ok=True)
 
     for month in range(1, 13):
