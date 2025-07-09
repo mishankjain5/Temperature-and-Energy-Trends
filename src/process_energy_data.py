@@ -25,7 +25,7 @@ def process_energy_data(input_file, output_file):
     # 4. Resample to monthly energy totals (MWh)
     monthly_energy = (
         df_de
-        .resample("M")
+        .resample("ME")
         .sum()
         .rename(columns={"DE_load_actual_entsoe_transparency": "monthly_energy_MWh"})
     )
