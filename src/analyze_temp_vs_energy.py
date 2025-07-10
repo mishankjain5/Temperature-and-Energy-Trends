@@ -6,8 +6,8 @@ analyze_temp_vs_energy.py
 Analyze the relationship between actual monthly temperature and energy consumption.
 
 Usage:
-    python analyze_temp_vs_energy.py \
-        --input data/merged/merged_data.csv \
+    python src/analyze_temp_vs_energy.py \
+        --input_file data/merged/merged_data.csv \
         --output results/temp_energy_relationship.png
 """
 
@@ -18,14 +18,12 @@ import seaborn as sns
 from scipy.stats import pearsonr, linregress
 import os
 
-
 def load_data(path):
     """Load merged dataset from CSV."""
     try:
         return pd.read_csv(path)
     except Exception as e:
         raise RuntimeError(f"Failed to load input file: {e}")
-
 
 def plot_relationship(df, output_path):
     """
@@ -50,7 +48,7 @@ def plot_relationship(df, output_path):
 
     # Plot
     plt.figure(figsize=(10, 6))
-    sns.regplot(x='temp', y='monthly_energy_MWh', data=df, ci=95, scatter_kws={'alpha':0.6})
+    sns.regplot(x='temp', y='monthly_energy_MWh', data=df, ci=95, scatter_kws={'alpha': 0.6})
     plt.title("Relationship Between Monthly Temperature and Energy Consumption")
     plt.xlabel("Monthly Average Temperature (°C)")
     plt.ylabel("Monthly Energy Consumption (MWh)")
@@ -61,16 +59,14 @@ def plot_relationship(df, output_path):
     plt.close()
     print(f"Plot saved to: {output_path}")
 
-
 def main():
     parser = argparse.ArgumentParser(description="Analyze temp vs energy consumption.")
-    parser.add_argument('--input', required=True, help="Path to merged data CSV")
+    parser.add_argument('--input_file', required=True, help="Path to merged data CSV")
     parser.add_argument('--output', required=True, help="Path to save output plot image")
 
     args = parser.parse_args()
-    df = load_data(args.input)
+    df = load_data(args.input_file)
     plot_relationship(df, args.output)
-
 
 if __name__ == "__main__":
     main()

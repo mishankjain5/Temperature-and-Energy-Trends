@@ -5,7 +5,7 @@ Fetches monthly air temperature data for Germany from the DWD CDC OpenData API.
 Saves each month's raw and cleaned data into a specified directory.
 
 Example usage:
-    python fetch_climate_data.py --output_dir data/climate_raw
+    python src/fetch_climate_data.py --output data/climate_raw
 """
 
 import argparse
@@ -24,8 +24,7 @@ def fetch_climate_data(output_dir):
         "air_temperature_mean/regional_averages_tm_{:02d}.txt"
     )
 
-    raw_dir = output_dir
-    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
 
     for month in range(1, 13):
         url = base_url.format(month)
@@ -38,7 +37,7 @@ def fetch_climate_data(output_dir):
                 encoding='latin1'
             )
             # Save raw CSV
-            raw_path = os.path.join(raw_dir, f"month_{month:02d}_raw.csv")
+            raw_path = os.path.join(output_dir, f"month_{month:02d}_raw.csv")
             df_raw.to_csv(raw_path, index=False)
 
             print(f"Saved raw data: {raw_path}")
@@ -51,8 +50,9 @@ if __name__ == "__main__":
         description="Fetch climate data from DWD for all 12 months."
     )
     parser.add_argument(
-        "--output_dir", type=str, required=True,
+        "--output", type=str, required=True,
         help="Directory to store raw monthly CSV files."
     )
     args = parser.parse_args()
-    fetch_climate_data(args.output_dir)
+    fetch_climate_data(args.output)
+

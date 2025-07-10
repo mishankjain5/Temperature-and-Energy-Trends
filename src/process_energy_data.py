@@ -2,7 +2,7 @@ import argparse
 import pandas as pd
 import os
 
-def process_energy_data(input_file, output_file):
+def process_energy_data(input_file, output):
     """
     Process raw hourly energy data (MW) to monthly total energy (MWh),
     converting UTC timestamps to Berlin time and resampling to calendar months.
@@ -36,9 +36,9 @@ def process_energy_data(input_file, output_file):
     monthly_energy["month"] = monthly_energy["utc_timestamp"].dt.month
 
     # 6. Save to output path
-    os.makedirs(os.path.dirname(output_file), exist_ok=True)
-    monthly_energy.to_csv(output_file, index=False)
-    print(f"Saved processed monthly energy data to {output_file}")
+    os.makedirs(os.path.dirname(output), exist_ok=True)
+    monthly_energy.to_csv(output, index=False)
+    print(f"Saved processed monthly energy data to {output}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -49,8 +49,8 @@ if __name__ == "__main__":
         help="Path to the raw hourly dataset (e.g., time_series_60min_singleindex.csv)"
     )
     parser.add_argument(
-        "--output_file", type=str, required=True,
+        "--output", type=str, required=True,
         help="Path to save the processed monthly dataset."
     )
     args = parser.parse_args()
-    process_energy_data(args.input_file, args.output_file)
+    process_energy_data(args.input_file, args.output)

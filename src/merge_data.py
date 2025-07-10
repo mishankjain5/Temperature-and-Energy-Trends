@@ -3,64 +3,58 @@
 """
 merge_data.py
 
-Command-line tool to merge climate and energy datasets on year and month.
+Command-line tool to merge two datasets on year and month columns.
 
 Usage:
-    python merge_data.py --climate data/climate_data.csv --energy data/energy_data.csv --output results/merged_data.csv
+    python src/merge_data.py \
+        --input_file1 data/climate_data.csv \
+        --input_file2 data/energy_data.csv \
+        --output data/merged/merged_data.csv
 """
 
 import argparse
 import pandas as pd
 import os
 
-
-def load_data(climate_path, energy_path):
+def load_data(input_file1, input_file2):
     """
-    Load climate and energy datasets from CSV files.
+    Load two CSV files as DataFrames.
 
     Args:
-        climate_path (str): Path to the climate data CSV file.
-        energy_path (str): Path to the energy data CSV file.
+        input_file1 (str): Path to the first input CSV file.
+        input_file2 (str): Path to the second input CSV file.
 
     Returns:
-        tuple: Two pandas DataFrames (climate_df, energy_df).
-
-    Raises:
-        RuntimeError: If reading any input file fails.
+        tuple: Two pandas DataFrames.
     """
     try:
-        climate_df = pd.read_csv(climate_path)
-        energy_df = pd.read_csv(energy_path)
+        df1 = pd.read_csv(input_file1)
+        df2 = pd.read_csv(input_file2)
     except Exception as e:
         raise RuntimeError(f"Error loading input files: {e}")
-    return climate_df, energy_df
+    return df1, df2
 
-
-def merge_data(climate_df, energy_df):
+def merge_data(df1, df2):
     """
-    Merge energy and climate datasets on 'year' and 'month'.
+    Merge two DataFrames on 'year' and 'month'.
 
     Args:
-        climate_df (DataFrame): Climate or anomaly data with 'year' and 'month'.
-        energy_df (DataFrame): Energy data with 'year', 'month', and energy usage.
+        df1 (DataFrame): First dataset (e.g., climate data).
+        df2 (DataFrame): Second dataset (e.g., energy data).
 
     Returns:
-        DataFrame: Merged dataset.
+        DataFrame: Merged result.
     """
-    merged_df = pd.merge(energy_df, climate_df, on=["year", "month"], how="inner")
+    merged_df = pd.merge(df2, df1, on=["year", "month"], how="inner")
     return merged_df
-
 
 def save_data(df, output_path):
     """
-    Save merged DataFrame to a CSV file.
+    Save merged DataFrame to CSV.
 
     Args:
-        df (DataFrame): Data to save.
-        output_path (str): Destination path for the output CSV file.
-
-    Raises:
-        RuntimeError: If writing the file fails.
+        df (DataFrame): DataFrame to save.
+        output_path (str): Output file path.
     """
     try:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -68,25 +62,19 @@ def save_data(df, output_path):
     except Exception as e:
         raise RuntimeError(f"Error saving output file: {e}")
 
-
 def main():
-    """
-    Command-line interface for merging climate and energy datasets.
-    """
-    parser = argparse.ArgumentParser(
-        description="Merge climate and energy datasets on year and month."
-    )
-    parser.add_argument("--climate", required=True, help="Path to climate_data.csv")
-    parser.add_argument("--energy", required=True, help="Path to energy_data.csv")
-    parser.add_argument("--output", required=True, help="Path to save merged output CSV")
+    parser = argparse.ArgumentParser(description="Merge two datasets on 'year' and 'month'.")
+    parser.add_argument("--input_file1", required=True, help="Path to the first input CSV file (e.g., climate_data.csv)")
+    parser.add_argument("--input_file2", required=True, help="Path to the second input CSV file (e.g., energy_data.csv)")
+    parser.add_argument("--output", required=True, help="Path to save the merged output CSV")
 
     args = parser.parse_args()
 
-    climate_df, energy_df = load_data(args.climate, args.energy)
-    merged_df = merge_data(climate_df, energy_df)
+    df1, df2 = load_data(args.input_file1, args.input_file2)
+    merged_df = merge_data(df1, df2)
     save_data(merged_df, args.output)
-    print(f"Merged dataset saved to {args.output}")
 
+    print(f"Merged dataset saved to {args.output}")
 
 if __name__ == "__main__":
     main()

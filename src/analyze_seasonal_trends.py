@@ -4,7 +4,7 @@
 analyze_seasonal_trends.py
 
 Usage:
-    python src/analyze_seasonal_trends.py --input data/merged/merged_data.csv --output results/seasonal_trends.png
+    python src/analyze_seasonal_trends.py --input_file data/merged/merged_data.csv --output results/seasonal_trends.png
 """
 
 import pandas as pd
@@ -55,7 +55,7 @@ def analyze(input_path, output_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", required=True, help="Path to merged_data.csv")
+    parser.add_argument("--input_file", required=True, help="Path to merged_data.csv")
     parser.add_argument("--output", required=True, help="Output plot path (e.g., results/seasonal_trends.png)")
     args = parser.parse_args()
-    analyze(args.input, args.output)
+    analyze(args.input_file, args.output)
