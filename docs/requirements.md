@@ -14,7 +14,7 @@ The diagram below summarizes the end-to-end data analysis process in terms of co
 
 This table maps each operation node from the workflow diagram to its inputs, outputs, and implementation used for analyzing the relationship between climate and energy consumption.
 
-![Workflow Implementation](<Workflow_Table.png>)
+![Workflow Implementation](Workflow_Table.png)
 
 ## Non-Functional Requirements
 
