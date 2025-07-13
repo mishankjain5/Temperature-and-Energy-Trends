@@ -8,7 +8,7 @@ This section outlines the data analysis workflow for the project Temperature & E
 
 The diagram below summarizes the end-to-end data analysis process in terms of core functional steps, using UML activity diagram notation.
 
-![UML Activity Diagram](Activity_Diagram.drawio.png)
+![Activity Diagram](UML_Diagram.drawio.png)
 
 ### Workflow Implementation Details
 
