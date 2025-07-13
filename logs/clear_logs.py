@@ -1,21 +1,15 @@
+# logs/clear_logs.py
 import os
-import shutil
-import logging
 
-def clear_logs():
-    log_dir = os.path.join(os.path.dirname(__file__), '..', 'logs')
+# Define the path to your main workflow log file
+# This path is relative to the Snakemake's working directory (project root)
+log_file_path = "logs/workflow.log"
 
-    # Close all logging handlers to release file locks
-    for handler in logging.root.handlers[:]:
-        handler.close()
-        logging.root.removeHandler(handler)
-
-    if os.path.exists(log_dir):
-        shutil.rmtree(log_dir)
-
-    os.makedirs(log_dir)
-    print("✔ Cleared and recreated log directory:", log_dir)
-
-if __name__ == "__main__":
-    clear_logs()
-
+if os.path.exists(log_file_path):
+    try:
+        os.remove(log_file_path)
+        print(f"[LOG CLEAR] Successfully cleared {log_file_path}")
+    except Exception as e:
+        print(f"[LOG CLEAR] Error clearing log file {log_file_path}: {e}")
+else:
+    print(f"[LOG CLEAR] Log file {log_file_path} does not exist, no need to clear.")

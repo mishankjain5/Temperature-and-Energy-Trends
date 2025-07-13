@@ -1,0 +1,51 @@
+2025-07-13 11:28:40,161 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:28:40,161 - workflow_logger - INFO - Test message from the logging setup script.
+2025-07-13 11:36:54,590 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:36:54,590 - __main__ - INFO - Starting plot_energy_temp.py script.
+2025-07-13 11:36:54,592 - __main__ - INFO - Ensured 'results' directory exists.
+2025-07-13 11:36:54,592 - __main__ - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 11:36:54,592 - __main__ - INFO - Calculating monthly averages.
+2025-07-13 11:36:54,607 - __main__ - INFO - Generating plot and saving to: results/monthly_energy_temp_dual_axis.png
+2025-07-13 11:36:54,837 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 11:36:54,840 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 11:36:54,978 - __main__ - INFO - Plot saved to results/monthly_energy_temp_dual_axis.png
+2025-07-13 11:36:54,978 - __main__ - INFO - Finished plot_energy_temp.py script.
+2025-07-13 11:42:59,973 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:42:59,973 - __main__ - INFO - Starting plot_energy_temp.py script.
+2025-07-13 11:44:19,439 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:44:19,439 - __main__ - INFO - Starting plot_energy_temp.py script.
+2025-07-13 11:44:19,439 - __main__ - INFO - Ensured output directory 'results' exists.
+2025-07-13 11:44:19,439 - __main__ - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 11:44:19,439 - __main__ - INFO - Calculating monthly averages.
+2025-07-13 11:44:19,453 - __main__ - INFO - Generating plot and saving to: results/monthly_energy_temp_dual_axis.png
+2025-07-13 11:44:19,732 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 11:44:19,735 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 11:44:19,864 - __main__ - INFO - Plot saved to results/monthly_energy_temp_dual_axis.png
+2025-07-13 11:44:19,865 - __main__ - INFO - Finished plot_energy_temp.py script.
+2025-07-13 11:51:56,710 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:51:56,710 - workflow_logger - INFO - Starting seasonal trend analysis.
+2025-07-13 11:51:56,710 - workflow_logger - INFO - Reading input CSV: data/merged/merged_data.csv
+2025-07-13 11:51:56,710 - workflow_logger - INFO - Assigning seasons based on month column.
+2025-07-13 11:51:56,710 - workflow_logger - INFO - Grouping data by season.
+2025-07-13 11:51:56,736 - workflow_logger - INFO - Creating plot.
+2025-07-13 11:51:56,975 - workflow_logger - INFO - Plot saved to results/seasonal_trends.png
+2025-07-13 11:51:56,977 - workflow_logger - INFO - Analysis completed.
+2025-07-13 11:53:21,695 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:53:21,695 - workflow_logger - INFO - Starting seasonal trend analysis.
+2025-07-13 11:53:21,695 - workflow_logger - INFO - Reading input CSV: data/merged/merged_data.csv
+2025-07-13 11:53:21,695 - workflow_logger - INFO - Assigning seasons based on month column.
+2025-07-13 11:53:21,695 - workflow_logger - INFO - Grouping data by season.
+2025-07-13 11:53:21,708 - workflow_logger - INFO - Creating seasonal trends plot.
+2025-07-13 11:53:21,991 - workflow_logger - INFO - Plot saved to results/seasonal_trends.png
+2025-07-13 11:53:21,991 - workflow_logger - INFO - Analysis completed.
+2025-07-13 11:56:42,671 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\Ishali Jadhav\Desktop\RSE\rse_project2\logs\workflow.log
+2025-07-13 11:56:42,671 - workflow_logger - INFO - Starting temperature vs energy analysis.
+2025-07-13 11:56:42,671 - workflow_logger - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 11:56:42,674 - workflow_logger - INFO - Validating required columns.
+2025-07-13 11:56:42,674 - workflow_logger - INFO - Cleaning data.
+2025-07-13 11:56:42,674 - workflow_logger - INFO - Computing Pearson correlation and linear regression.
+2025-07-13 11:56:42,674 - workflow_logger - INFO - Pearson correlation: -0.282 (p=0.018)
+2025-07-13 11:56:42,676 - workflow_logger - INFO - Linear regression: y = -232765.838x + 42326793.77 (R²=0.080)
+2025-07-13 11:56:42,676 - workflow_logger - INFO - Generating plot.
+2025-07-13 11:56:43,102 - workflow_logger - INFO - Plot saved to: results/temp_energy_relationship.png
+2025-07-13 11:56:43,103 - workflow_logger - INFO - Analysis completed.
