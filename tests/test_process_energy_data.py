@@ -7,7 +7,7 @@ import sys
 from io import StringIO
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+sys.path.insert(0, os.path.abspath("workflow/scripts"))
 from process_energy_data import process_energy_data
 
 def test_process_energy_data(tmp_path):

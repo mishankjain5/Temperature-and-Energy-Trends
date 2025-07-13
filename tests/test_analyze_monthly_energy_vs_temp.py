@@ -6,7 +6,7 @@ import os
 import sys
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+sys.path.insert(0, os.path.abspath("workflow/scripts"))
 from analyze_monthly_energy_vs_temp import load_and_summarize, plot_energy_vs_temp
 
 def test_load_and_summarize_returns_monthly_averages(tmp_path):

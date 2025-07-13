@@ -6,7 +6,7 @@ import os
 import sys
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+sys.path.insert(0, os.path.abspath("workflow/scripts"))
 from merge_data import merge_data
 
 def test_merge_data_on_year_and_month():

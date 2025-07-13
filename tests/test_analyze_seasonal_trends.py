@@ -8,7 +8,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+sys.path.insert(0, os.path.abspath("workflow/scripts"))
 from analyze_seasonal_trends import analyze
 
 def test_analyze_seasonal_trends_creates_plot(tmp_path):

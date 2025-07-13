@@ -7,7 +7,7 @@ import sys
 from unittest.mock import patch
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+sys.path.insert(0, os.path.abspath("workflow/scripts"))
 from fetch_climate_data import fetch_climate_data
 
 @patch("pandas.read_csv")

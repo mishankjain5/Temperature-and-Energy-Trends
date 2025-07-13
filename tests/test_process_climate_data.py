@@ -6,7 +6,7 @@ import os
 import sys
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+sys.path.insert(0, os.path.abspath("workflow/scripts"))
 from process_climate_data import process_climate_data
 
 def test_process_climate_data(tmp_path):
