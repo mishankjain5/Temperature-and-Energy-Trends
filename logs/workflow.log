@@ -97,3 +97,155 @@
 2025-07-13 18:58:02,863 - workflow_logger - INFO - Analysis completed.
 2025-07-13 19:41:10,368 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
 2025-07-13 19:41:10,369 - __main__ - INFO - Starting analyze_monthly_energy_vs_temp.py script.
+2025-07-13 21:16:43,642 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 21:16:43,644 - __main__ - INFO - Starting energy data processing workflow.
+2025-07-13 21:16:43,644 - __main__ - INFO - Loading raw energy data from: data/raw/energy/time_series_60min_singleindex.csv
+2025-07-13 21:16:47,580 - __main__ - INFO - Saved processed monthly energy data to data/processed/energy_data.csv
+2025-07-13 21:16:47,592 - __main__ - INFO - Energy data processing completed successfully.
+2025-07-13 21:16:50,433 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 21:16:50,435 - __main__ - INFO - Starting climate data processing workflow.
+2025-07-13 21:16:50,435 - __main__ - INFO - Processing climate data from directory: data/raw/climate
+2025-07-13 21:16:50,459 - __main__ - INFO - Processed file for month 01
+2025-07-13 21:16:50,482 - __main__ - INFO - Processed file for month 02
+2025-07-13 21:16:50,500 - __main__ - INFO - Processed file for month 03
+2025-07-13 21:16:50,517 - __main__ - INFO - Processed file for month 04
+2025-07-13 21:16:50,538 - __main__ - INFO - Processed file for month 05
+2025-07-13 21:16:50,558 - __main__ - INFO - Processed file for month 06
+2025-07-13 21:16:50,582 - __main__ - INFO - Processed file for month 07
+2025-07-13 21:16:50,603 - __main__ - INFO - Processed file for month 08
+2025-07-13 21:16:50,620 - __main__ - INFO - Processed file for month 09
+2025-07-13 21:16:50,638 - __main__ - INFO - Processed file for month 10
+2025-07-13 21:16:50,654 - __main__ - INFO - Processed file for month 11
+2025-07-13 21:16:50,681 - __main__ - INFO - Processed file for month 12
+2025-07-13 21:16:50,687 - __main__ - INFO - Saved cleaned climate data to data/processed/climate_data.csv
+2025-07-13 21:16:50,687 - __main__ - INFO - Climate data processing completed.
+2025-07-13 21:16:53,497 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 21:16:53,499 - __main__ - INFO - Starting dataset merge process.
+2025-07-13 21:16:53,499 - __main__ - INFO - Loading input files:
+ 1. data/processed/climate_data.csv
+ 2. data/processed/energy_data.csv
+2025-07-13 21:16:53,527 - __main__ - INFO - Files loaded successfully.
+2025-07-13 21:16:53,528 - __main__ - INFO - Merging datasets on ['year', 'month'].
+2025-07-13 21:16:53,539 - __main__ - INFO - Merged DataFrame shape: (70, 5)
+2025-07-13 21:16:53,540 - __main__ - INFO - Saving merged data to: data/merged/merged_data.csv
+2025-07-13 21:16:53,546 - __main__ - INFO - File saved successfully.
+2025-07-13 21:16:53,546 - __main__ - INFO - Merge process completed.
+2025-07-13 21:17:02,122 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 21:17:02,124 - __main__ - INFO - Starting temperature vs energy analysis.
+2025-07-13 21:17:02,124 - __main__ - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 21:17:02,129 - __main__ - INFO - Validating required columns.
+2025-07-13 21:17:02,129 - __main__ - INFO - Cleaning data.
+2025-07-13 21:17:02,131 - __main__ - INFO - Computing Pearson correlation and linear regression.
+2025-07-13 21:17:02,213 - __main__ - INFO - Pearson correlation: -0.282 (p=0.018)
+2025-07-13 21:17:02,213 - __main__ - INFO - Linear regression: y = -232765.838x + 42326793.77 (R²=0.080)
+2025-07-13 21:17:02,214 - __main__ - INFO - Generating plot.
+2025-07-13 21:17:04,811 - __main__ - INFO - Plot saved to: results/temp_energy_relationship.png
+2025-07-13 21:17:04,812 - __main__ - INFO - Analysis completed.
+2025-07-13 21:17:09,371 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 21:17:09,371 - __main__ - INFO - Starting analyze_monthly_energy_vs_temp.py script.
+2025-07-13 21:17:09,374 - __main__ - INFO - Ensured output directory 'results' exists.
+2025-07-13 21:17:09,374 - __main__ - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 21:17:09,377 - __main__ - INFO - Calculating monthly averages.
+2025-07-13 21:17:09,383 - __main__ - INFO - Generating plot and saving to: results/monthly_energy_temp_dual_axis.png
+2025-07-13 21:17:09,704 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 21:17:09,758 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 21:17:10,091 - __main__ - INFO - Plot saved to: results/monthly_energy_temp_dual_axis.png
+2025-07-13 21:17:10,091 - __main__ - INFO - Finished analyze_monthly_energy_vs_temp.py script.
+2025-07-13 21:17:15,742 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 21:17:15,744 - workflow_logger - INFO - Starting seasonal trend analysis.
+2025-07-13 21:17:15,744 - workflow_logger - INFO - Reading input CSV: data/merged/merged_data.csv
+2025-07-13 21:17:15,747 - workflow_logger - INFO - Assigning seasons based on month column.
+2025-07-13 21:17:15,749 - workflow_logger - INFO - Grouping data by season.
+2025-07-13 21:17:15,754 - workflow_logger - INFO - Creating seasonal trends plot.
+2025-07-13 21:17:16,243 - workflow_logger - INFO - Plot saved to 'results/seasonal_trends.png'
+2025-07-13 21:17:16,244 - workflow_logger - INFO - Analysis completed.
+2025-07-13 22:02:59,522 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:02:59,524 - __main__ - INFO - Starting energy data processing workflow.
+2025-07-13 22:02:59,524 - __main__ - INFO - Loading raw energy data from: data/raw/energy/time_series_60min_singleindex.csv
+2025-07-13 22:03:02,212 - __main__ - INFO - Saved processed monthly energy data to data/processed/energy_data.csv
+2025-07-13 22:03:02,221 - __main__ - INFO - Energy data processing completed successfully.
+2025-07-13 22:03:05,789 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:03:05,790 - __main__ - INFO - Starting climate data fetch job.
+2025-07-13 22:03:05,790 - __main__ - INFO - Creating output directory: data/raw/climate
+2025-07-13 22:03:05,791 - __main__ - INFO - Fetching data for month 01 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_01.txt
+2025-07-13 22:03:07,808 - __main__ - INFO - Saved raw data: data/raw/climate\month_01_raw.csv
+2025-07-13 22:03:07,808 - __main__ - INFO - Fetching data for month 02 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_02.txt
+2025-07-13 22:03:08,033 - __main__ - INFO - Saved raw data: data/raw/climate\month_02_raw.csv
+2025-07-13 22:03:08,033 - __main__ - INFO - Fetching data for month 03 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_03.txt
+2025-07-13 22:03:08,376 - __main__ - INFO - Saved raw data: data/raw/climate\month_03_raw.csv
+2025-07-13 22:03:08,377 - __main__ - INFO - Fetching data for month 04 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_04.txt
+2025-07-13 22:03:08,473 - __main__ - INFO - Saved raw data: data/raw/climate\month_04_raw.csv
+2025-07-13 22:03:08,474 - __main__ - INFO - Fetching data for month 05 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_05.txt
+2025-07-13 22:03:09,572 - __main__ - INFO - Saved raw data: data/raw/climate\month_05_raw.csv
+2025-07-13 22:03:09,572 - __main__ - INFO - Fetching data for month 06 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_06.txt
+2025-07-13 22:03:09,673 - __main__ - INFO - Saved raw data: data/raw/climate\month_06_raw.csv
+2025-07-13 22:03:09,674 - __main__ - INFO - Fetching data for month 07 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_07.txt
+2025-07-13 22:03:09,781 - __main__ - INFO - Saved raw data: data/raw/climate\month_07_raw.csv
+2025-07-13 22:03:09,784 - __main__ - INFO - Fetching data for month 08 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_08.txt
+2025-07-13 22:03:09,899 - __main__ - INFO - Saved raw data: data/raw/climate\month_08_raw.csv
+2025-07-13 22:03:09,900 - __main__ - INFO - Fetching data for month 09 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_09.txt
+2025-07-13 22:03:11,056 - __main__ - INFO - Saved raw data: data/raw/climate\month_09_raw.csv
+2025-07-13 22:03:11,056 - __main__ - INFO - Fetching data for month 10 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_10.txt
+2025-07-13 22:03:11,546 - __main__ - INFO - Saved raw data: data/raw/climate\month_10_raw.csv
+2025-07-13 22:03:11,546 - __main__ - INFO - Fetching data for month 11 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_11.txt
+2025-07-13 22:03:11,655 - __main__ - INFO - Saved raw data: data/raw/climate\month_11_raw.csv
+2025-07-13 22:03:11,655 - __main__ - INFO - Fetching data for month 12 from: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/air_temperature_mean/regional_averages_tm_12.txt
+2025-07-13 22:03:11,865 - __main__ - INFO - Saved raw data: data/raw/climate\month_12_raw.csv
+2025-07-13 22:03:11,865 - __main__ - INFO - Data fetch complete.
+2025-07-13 22:03:14,215 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:03:14,216 - __main__ - INFO - Starting climate data processing workflow.
+2025-07-13 22:03:14,217 - __main__ - INFO - Processing climate data from directory: data/raw/climate
+2025-07-13 22:03:14,238 - __main__ - INFO - Processed file for month 01
+2025-07-13 22:03:14,253 - __main__ - INFO - Processed file for month 02
+2025-07-13 22:03:14,267 - __main__ - INFO - Processed file for month 03
+2025-07-13 22:03:14,281 - __main__ - INFO - Processed file for month 04
+2025-07-13 22:03:14,294 - __main__ - INFO - Processed file for month 05
+2025-07-13 22:03:14,308 - __main__ - INFO - Processed file for month 06
+2025-07-13 22:03:14,323 - __main__ - INFO - Processed file for month 07
+2025-07-13 22:03:14,345 - __main__ - INFO - Processed file for month 08
+2025-07-13 22:03:14,357 - __main__ - INFO - Processed file for month 09
+2025-07-13 22:03:14,372 - __main__ - INFO - Processed file for month 10
+2025-07-13 22:03:14,387 - __main__ - INFO - Processed file for month 11
+2025-07-13 22:03:14,403 - __main__ - INFO - Processed file for month 12
+2025-07-13 22:03:14,413 - __main__ - INFO - Saved cleaned climate data to data/processed/climate_data.csv
+2025-07-13 22:03:14,413 - __main__ - INFO - Climate data processing completed.
+2025-07-13 22:03:16,868 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:03:16,870 - __main__ - INFO - Starting dataset merge process.
+2025-07-13 22:03:16,870 - __main__ - INFO - Loading input files:
+ 1. data/processed/climate_data.csv
+ 2. data/processed/energy_data.csv
+2025-07-13 22:03:16,898 - __main__ - INFO - Files loaded successfully.
+2025-07-13 22:03:16,902 - __main__ - INFO - Merging datasets on ['year', 'month'].
+2025-07-13 22:03:16,954 - __main__ - INFO - Merged DataFrame shape: (70, 5)
+2025-07-13 22:03:16,982 - __main__ - INFO - Saving merged data to: data/merged/merged_data.csv
+2025-07-13 22:03:17,030 - __main__ - INFO - File saved successfully.
+2025-07-13 22:03:17,057 - __main__ - INFO - Merge process completed.
+2025-07-13 22:03:23,043 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:03:23,044 - __main__ - INFO - Starting temperature vs energy analysis.
+2025-07-13 22:03:23,045 - __main__ - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 22:03:23,066 - __main__ - INFO - Validating required columns.
+2025-07-13 22:03:23,066 - __main__ - INFO - Cleaning data.
+2025-07-13 22:03:23,069 - __main__ - INFO - Computing Pearson correlation and linear regression.
+2025-07-13 22:03:23,145 - __main__ - INFO - Pearson correlation: -0.282 (p=0.018)
+2025-07-13 22:03:23,145 - __main__ - INFO - Linear regression: y = -232765.838x + 42326793.77 (R²=0.080)
+2025-07-13 22:03:23,146 - __main__ - INFO - Generating plot.
+2025-07-13 22:03:24,216 - __main__ - INFO - Plot saved to: results/temp_energy_relationship.png
+2025-07-13 22:03:24,216 - __main__ - INFO - Analysis completed.
+2025-07-13 22:03:29,212 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:03:29,213 - __main__ - INFO - Starting analyze_monthly_energy_vs_temp.py script.
+2025-07-13 22:03:29,215 - __main__ - INFO - Ensured output directory 'results' exists.
+2025-07-13 22:03:29,215 - __main__ - INFO - Loading data from: data/merged/merged_data.csv
+2025-07-13 22:03:29,219 - __main__ - INFO - Calculating monthly averages.
+2025-07-13 22:03:29,225 - __main__ - INFO - Generating plot and saving to: results/monthly_energy_temp_dual_axis.png
+2025-07-13 22:03:29,489 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 22:03:29,498 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-07-13 22:03:29,825 - __main__ - INFO - Plot saved to: results/monthly_energy_temp_dual_axis.png
+2025-07-13 22:03:29,825 - __main__ - INFO - Finished analyze_monthly_energy_vs_temp.py script.
+2025-07-13 22:03:34,718 - workflow_logger - INFO - Workflow logging initialized. Logs in: C:\Users\HP\rse_project2\logs\workflow.log
+2025-07-13 22:03:34,719 - workflow_logger - INFO - Starting seasonal trend analysis.
+2025-07-13 22:03:34,719 - workflow_logger - INFO - Reading input CSV: data/merged/merged_data.csv
+2025-07-13 22:03:34,722 - workflow_logger - INFO - Assigning seasons based on month column.
+2025-07-13 22:03:34,724 - workflow_logger - INFO - Grouping data by season.
+2025-07-13 22:03:34,726 - workflow_logger - INFO - Creating seasonal trends plot.
+2025-07-13 22:03:35,236 - workflow_logger - INFO - Plot saved to 'results/seasonal_trends.png'
+2025-07-13 22:03:35,236 - workflow_logger - INFO - Analysis completed.

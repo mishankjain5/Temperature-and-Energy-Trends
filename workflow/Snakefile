@@ -8,16 +8,27 @@ include: "rules/fetch.smk"
 include: "rules/process.smk"
 include: "rules/merge.smk"
 include: "rules/analyze.smk"
+include: "rules/dag.smk"
+
 
 # Final output targets
 rule all:
     input:
         config["paths"]["result_temp_vs_energy"],
         config["paths"]["result_monthly"],
-        config["paths"]["result_seasonal"]
-
-rule dag:
-    output:
+        config["paths"]["result_seasonal"],
         "workflow_dag.png"
+
+rule clean:
+    message:
+        "Cleaning all generated files and directories..."
     shell:
-        "snakemake --dag --configfile config/config.yaml | dot -Tpng > {output}"
+        "del data\\merged\\merged_data.csv 2>nul & "
+        "del data\\processed\\climate_data.csv 2>nul & "
+        "del data\\processed\\energy_data.csv 2>nul & "
+        "del data\\raw\\climate\\ 2>nul & "
+        "del results\\*.png 2>nul & "
+        "del workflow_dag.png 2>nul & "
+        "del dag.dot 2>nul & "
+        "rmdir /s /q .snakemake 2>nul"
+

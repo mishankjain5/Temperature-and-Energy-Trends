@@ -1,138 +1,181 @@
-# 🌡️ Energy vs Temperature Analysis
+# 🌡️ Energy vs Temperature Analysis with Snakemake
 
-This project analyzes the relationship between monthly **energy consumption** and **temperature trends**, using reproducible data pipelines built with **Snakemake** and visualized using **matplotlib** and **seaborn**.
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Snakemake](https://img.shields.io/badge/Snakemake-≥7.0-3c77a5?logo=snakemake)](https://snakemake.readthedocs.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Conda](https://img.shields.io/badge/conda-ready-green)](https://conda.io)
+
+This project investigates the relationship between **monthly energy consumption** and **climate trends** using a reproducible, modular workflow powered by **Snakemake**. The pipeline processes raw datasets, performs analytical computations, and generates insightful visualizations with **matplotlib** and **seaborn**.
 
 ---
+
+## 🖼️ Sample Output
+
+<p align="center">
+  <img src="results/monthly_energy_temp_dual_axis.png" width="600" alt="Monthly Temp vs Energy Dual Axis Plot"/>
+</p>
+
+---
+
 ## 📁 Project Structure
 
 ```plaintext
-├── data/
-│   ├── merged/
-│   │   └── merged_data.csv
-│   ├── processed/
-│   │   ├── climate_data.csv
-│   │   └── energy_data.csv
-│   └── raw/
-│       ├── climate/
-│       │   ├── month_01_raw.csv
-|       |   |...
-│       │   └── month_12_raw.csv
-│       └── energy/
-│           └── time_series_60min_singleindex.csv
-├── docs/
-│   ├── Activity_Diagram.drawio.png
-│   ├── requirements.md
-│   └── Workflow_Table.png
-├── logs/
-│   ├── pycache/
-│   ├── init.py
-│   ├── .logs_cleared
-│   ├── clear_logs.py
-│   └── workflow_logging_config.py
-├── results/
-│   ├── monthly_energy_temp_dual_axis.png
-│   ├── monthly_energy_vs_temp.png
-│   ├── seasonal_trends.png
-│   └── temp_energy_relationship.png
-├── src/
-│   ├── analyze_monthly_energy_vs_temp.py
-│   ├── analyze_seasonal_trends.py
-│   ├── analyze_temp_vs_energy.py
-│   ├── fetch_climate_data.py
-│   ├── merge_data.py
-│   ├── process_climate_data.py
-│   └── process_energy_data.py
-├── tests/
-│   ├── test_analyze_monthly_energy_vs_temp.py
-│   ├── test_analyze_seasonal_trends.py
-│   ├── test_analyze_temp_vs_energy.py
-│   ├── test_fetch_climate_data.py
-│   ├── test_merge_data.py
-│   ├── test_process_climate_data.py
-│   └── test_process_energy_data.py
+├── config/                  # Configuration YAMLs
+├── data/                    # Input and intermediate data
+├── docs/                    # Diagrams and supporting documentation
+├── logs/                    # Logging scripts and logs
+├── results/                 # Final visualizations
+├── tests/                   # Unit tests
 ├── workflow/
-│   └── Snakefile
+│   ├── envs/                # Conda environments
+│   ├── rules/               # Snakemake rules
+│   ├── scripts/             # Python scripts called by rules
+│   └── Snakefile            # Entry point for Snakemake
+├── dag.dot                  # DAG file
+├── workflow_dag.png         # DAG visual output
+├── requirements.md
 ├── .gitignore
-├── CONDUCT.md
-├── config.yaml
-├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
 ---
 
-## 🎯 Purpose
+## 🎯 Project Goals
 
-- Automate climate and energy data processing.
-- Compute and visualize average monthly values.
-- Use dual-axis plots to compare energy (MWh) and temperature (°C).
-- Log every step for transparency and reproducibility.
-
----
-
-## 📊 Outputs
-
-The final visualization is a **dual-axis plot** comparing:
-
-- **Bar plot (left Y-axis)**: Average monthly energy consumption (MWh)
-- **Line plot (right Y-axis)**: Average temperature (°C)
-
-📍 Saved to:
-    `results/monthly_energy_temp_dual_axis.png`
+- ⛏️ Automate raw data fetching, cleaning, and merging
+- 📊 Visualize monthly relationships between temperature and energy usage
+- 🔁 Ensure full reproducibility with environment-specific execution
+- 🧪 Provide modular testing support for all stages
+- 📋 Centralized logging for transparency
 
 ---
 
-## ⚙️ Installation
+## 🧪 Key Outputs
 
-Create a virtual environment and install dependencies:
+| File                                | Description                              |
+|-------------------------------------|------------------------------------------|
+| `results/temp_energy_relationship.png`         | Correlation between temp & energy        |
+| `results/seasonal_trends.png`                 | Energy consumption by season             |
+| `results/monthly_energy_temp_dual_axis.png`   | Dual-axis view of monthly comparison     |
 
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows use venv\Scripts\activate
-    pip install -r requirements.txt
-    ```
+---
+
+## 🛠️ Installation
+
+```bash
+# Create and activate Python virtual environment
+python -m venv venv
+source venv/bin/activate       # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+---
+
+## ⚙️ Installation (Using Conda)
+
+To get started, create a new environment with **Snakemake** using `conda`:
+
+```bash
+# Create a conda environment with Snakemake
+conda create -n snakemake -c conda-forge snakemake
+
+# Activate the environment
+conda activate snakemake
+```
+
+All the environment-specific dependencies will be automatically handled via individual YAML files in the `workflow/envs/` directory during execution.
+
 ---
 
 ## 🔧 How to Run
 
-    ```bash
-    snakemake --cores 1
-    ```
+Once the environment is activated, run the workflow with:
 
-Snakemake handles the following steps:
+```bash
+snakemake --use-conda --cores 1
+```
 
-- Fetching raw data
-- Processing and merging datasets
-- Plotting results
-- Centralized logging (`logs/workflow.log`)
+Snakemake will:
+
+- Fetch and process climate and energy data  
+- Merge datasets  
+- Generate visualizations  
+- Log each step in `logs/workflow.log`  
+
+To visualize the workflow DAG:
+
+```bash
+snakemake --dag --configfile config/config.yaml | dot -Tpng > workflow_dag.png
+```
+Ensure that `graphviz` is installed for the `dot` command to work.
 
 ---
 
+### 📦 Dependencies
+
+**Python libraries used in the project:**
+
+```bash
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- snakemake
+- graphviz
+```
+
+---
+
+### 🧪 Running Tests
+
+```bash
+# Run all tests using pytest
+pytest tests/
+```
+---
+
+### 📉 Sample DAG Plot
+
+```markdown
+> 🔄 Sample DAG generated by Snakemake:
+```
+
+<p align="center">
+  <img src="workflow_dag.png" width="600" alt="Workflow DAG" />
+</p>
+
+
+
 ## ✅ Coding Standards
 
-- Follows PEP 8 for code style.
-- Uses PEP 257-style docstrings.
-- Modular scripts for clarity and reuse.
-- Structured for Research Software Engineering (RSE) reproducibility.
+- Complies with **PEP 8** for code style  
+- Docstrings follow **PEP 257** conventions  
+- Modularized Python scripts and rules  
+- Designed for **Research Software Engineering (RSE)** reproducibility  
 
 ---
 
 ## 📚 Data Source
 
-The data is obtained from the DWD Climate Data Center (CDC).
-
+Climate data from the **DWD Climate Data Center (CDC)**:  
 https://opendata.dwd.de/climate_environment/CDC/
 
 ---
 
 ## 🧑‍💻 Authors
-Developed by Ishali Jadhav, Vedant Patil & Mishank Jain, maintained with research and reproducibility in mind.
 
-Universitat Potsdam
+Developed by:
+
+- Ishali Jadhav  
+- Vedant Patil  
+- Mishank Jain  
+
+in collaboration with **Universität Potsdam**
 
 ---
 
 ## 📃 License
 
-This project is licensed under the MIT License.
+Licensed under the MIT License.  
 See the [LICENSE](LICENSE) file for details.
