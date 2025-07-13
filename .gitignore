@@ -1,16 +1,20 @@
+# Byte-compiled files
 __pycache__/
 *.py[cod]
+
+# Virtual environments
 venv/
 env/
 ENV/
 .venv/
 .env/
 
-# Log files
+# Logs (ignore everything in logs/)
 logs/workflow.log
 logs/.logs_cleared
 
-# Generated image files
+# Results (ignore all generated outputs)
 results/
 
-.snakemake
+# Snakemake metadata
+.snakemake/
