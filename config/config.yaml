@@ -1,0 +1,15 @@
+paths:
+  raw_energy_file: "data/raw/energy/time_series_60min_singleindex.csv"
+  raw_climate_dir: "data/raw/climate"
+
+  processed_climate: "data/processed/climate_data.csv"
+  processed_energy: "data/processed/energy_data.csv"
+
+  merged_data: "data/merged/merged_data.csv"
+
+  result_temp_vs_energy: "results/temp_energy_relationship.png"
+  result_seasonal: "results/seasonal_trends.png"
+  result_monthly: "results/monthly_energy_temp_dual_axis.png"
+
+  logs_flag: "logs/.logs_cleared"
+  workflow_log: "logs/workflow.log"
