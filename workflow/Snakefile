@@ -1,0 +1,114 @@
+configfile: "config.yaml"
+
+rule clear_logs:
+    message: "Clearing previous logs..."
+    output:
+        logs_flag=config["paths"]["logs_flag"]
+    shell:
+        "python \"logs/clear_logs.py\" \"{output.logs_flag}\""
+
+rule fetch_climate_data:
+    message: "Fetching raw monthly climate data..."
+    input:
+        logs_flag=config["paths"]["logs_flag"]
+    output:
+        expand("{dir}/month_{month:02d}_raw.csv", dir=config["paths"]["raw_climate_dir"], month=range(1, 13))
+    params:
+        outdir=config["fetch_climate_data"]["output_dir"]
+    log:
+        config["paths"]["workflow_log"]
+    shell:
+        "python \"src/fetch_climate_data.py\" --output_files \"{output}\" --output_directory \"{params.outdir}\""
+
+# rule process_climate_data:
+#     message: "Processing raw climate data into cleaned CSV..."
+#     input:
+#         logs_flag=config["paths"]["logs_flag"],
+#         raw_files=expand("{dir}/month_{month:02d}_raw.csv", dir=config["process_climate_data"]["input_dir"], month=range(1, 13))
+#     output:
+#         processed=config["process_climate_data"]["output_file"]
+#     params:
+#         input_dir=config["process_climate_data"]["input_dir"],
+#         output_file=config["process_climate_data"]["output_file"]
+#     log:
+#         config["paths"]["workflow_log"]
+#     shell:
+#         "python \"src/process_climate_data.py\" --input_dir \"{params.input_dir}\" --output_file \"{params.output_file}\""
+
+# rule process_energy_data:
+#     message: "Processing raw hourly energy data into monthly totals..."
+#     input:
+#         logs_flag=config["paths"]["logs_flag"], 
+#         raw_file=config["process_energy_data"]["input_file"]
+#     output:
+#         processed=config["process_energy_data"]["output_file"]
+#     params:
+#         input_file=config["process_energy_data"]["input_file"],
+#         output_file=config["process_energy_data"]["output_file"]
+#     log:
+#         config["paths"]["workflow_log"]
+#     shell:
+#         "python \"src/process_energy_data.py\" --input_file \"{params.input_file}\" --output_file \"{params.output_file}\""
+
+# rule merge_data:
+#     message: "Merging climate and energy data..."
+#     input:
+#         logs_flag=config["paths"]["logs_flag"],
+#         climate=config["merge_data"]["input_file1"],
+#         energy=config["merge_data"]["input_file2"]
+#     output:
+#         merged=config["merge_data"]["output_file"]
+#     params:
+#         input_file1=config["merge_data"]["input_file1"],
+#         input_file2=config["merge_data"]["input_file2"],
+#         output=config["merge_data"]["output_file"]
+#     log:
+#         config["paths"]["workflow_log"]
+#     shell:
+#         "python \"src/merge_data.py\" \"{input.climate}\" \"{input.energy}\" \"{output.merged}\" \"{params.input_file1}\" \"{params.input_file2}\" \"{params.output}\""
+
+rule analyze_temp_vs_energy:
+    message: "Analyzing temperature vs energy relationship..."
+    input:
+        logs_flag=config["paths"]["logs_flag"],
+        merged=config["analyze"]["input_file"]
+    output:
+        plot=config["analyze"]["output_plot"]
+    params:
+        input_file=config["analyze"]["input_file"],
+        output_plot=config["analyze"]["output_plot"]
+    log:
+        config["paths"]["workflow_log"]
+    shell:
+        "python \"src/analyze_temp_vs_energy.py\" --input_file \"{params.input_file}\" --output \"{params.output_plot}\""
+
+rule analyze_seasonal_trends:
+    message: "Analyzing seasonal trends in temperature and energy usage..."
+    input:
+        logs_flag=config["paths"]["logs_flag"],
+        merged=config["analyze_seasonal"]["input_file"]
+    output:
+        plot=config["analyze_seasonal"]["output_plot"]
+    params:
+        input_file=config["analyze_seasonal"]["input_file"],
+        output_plot=config["analyze_seasonal"]["output_plot"]
+    log:
+        config["paths"]["workflow_log"]
+    shell:
+        "python \"src/analyze_seasonal_trends.py\" --input_file \"{params.input_file}\" --output \"{params.output_plot}\""
+
+rule analyze_monthly_energy_vs_temp:
+    message:
+        "Creating monthly average energy vs temperature plot..."
+    input:
+        logs_flag = config["paths"]["logs_flag"],
+        merged = config["analyze_monthly"]["input_file"]
+    output:
+        plot = config["analyze_monthly"]["output_plot"]
+    params:
+        input_file = config["analyze_monthly"]["input_file"],
+        output_plot = config["analyze_monthly"]["output_plot"]
+    log:
+        config["paths"]["workflow_log"]
+    shell:
+        "python \"src/analyze_monthly_energy_vs_temp.py\" --input_file \"{params.input_file}\" --output \"{params.output_plot}\""

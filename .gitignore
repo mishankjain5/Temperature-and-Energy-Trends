@@ -5,3 +5,12 @@ env/
 ENV/
 .venv/
 .env/
+
+# Log files
+logs/workflow.log
+logs/.logs_cleared
+
+# Generated image files
+results/
+
+.snakemake

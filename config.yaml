@@ -1,0 +1,36 @@
+paths:
+  raw_energy_file: "data/raw/energy/time_series_60min_singleindex.csv"
+  raw_climate_dir: "data/raw/climate"
+  processed_climate: "data/processed/climate_data.csv"
+  processed_energy: "data/processed/energy_data.csv"
+  merged_data: "data/merged/merged_data.csv"
+  logs_flag: "logs/.logs_cleared"
+  workflow_log: "logs/workflow.log"
+
+fetch_climate_data:
+  output_dir: "data/raw/climate"
+
+process_climate_data:
+  input_dir: "data/raw/climate"
+  output_file: "data/processed/climate_data.csv"
+
+process_energy_data:
+  input_file: "data/raw/energy/time_series_60min_singleindex.csv"
+  output_file: "data/processed/energy_data.csv"
+
+merge_data:
+  input_file1: "data/processed/climate_data.csv"
+  input_file2: "data/processed/energy_data.csv"
+  output_file: "data/merged/merged_data.csv"
+
+analyze:
+  input_file: "data/merged/merged_data.csv"
+  output_plot: "results/temp_energy_relationship.png"
+
+analyze_seasonal:
+  input_file: "data/merged/merged_data.csv"
+  output_plot: "results/seasonal_trends.png"
+
+analyze_monthly:
+  input_file: "data/merged/merged_data.csv"
+  output_plot: "results/monthly_energy_vs_temp.png"
