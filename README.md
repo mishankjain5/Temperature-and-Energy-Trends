@@ -15,16 +15,7 @@ This project analyzes the relationship between monthly **energy consumption** an
 │   └── raw/
 │       ├── climate/
 │       │   ├── month_01_raw.csv
-│       │   ├── month_02_raw.csv
-│       │   ├── month_03_raw.csv
-│       │   ├── month_04_raw.csv
-│       │   ├── month_05_raw.csv
-│       │   ├── month_06_raw.csv
-│       │   ├── month_07_raw.csv
-│       │   ├── month_08_raw.csv
-│       │   ├── month_09_raw.csv
-│       │   ├── month_10_raw.csv
-│       │   ├── month_11_raw.csv
+|       |   |...
 │       │   └── month_12_raw.csv
 │       └── energy/
 │           └── time_series_60min_singleindex.csv
@@ -126,8 +117,18 @@ Snakemake handles the following steps:
 
 ---
 
+## 📚 Data Source
+
+The data is obtained from the DWD Climate Data Center (CDC).
+
+https://opendata.dwd.de/climate_environment/CDC/
+
+---
+
 ## 🧑‍💻 Authors
-Developed by [Your Name], maintained with research and reproducibility in mind.
+Developed by Ishali Jadhav, Vedant Patil & Mishank Jain, maintained with research and reproducibility in mind.
+
+Universitat Potsdam
 
 ---
 
