@@ -1,21 +1,44 @@
 """
-Script to plot average monthly energy consumption and temperature
-on a dual-axis chart. Output is saved to 
-'results/monthly_energy_temp_dual_axis.png'.
+Generate a dual-axis chart of average monthly energy consumption and
+temperature. Saves the output plot as a PNG image.
 """
 
 import os
+import sys
+import argparse
+import logging
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+# --- Configure import path for logging setup ---
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
+
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from logs.workflow_logging_config import setup_workflow_logging
+
+# Set up logger
+logger = logging.getLogger(__name__)
+
 
 def load_and_summarize(input_path):
     """
-    Load merged data and compute monthly averages.
+    Load the merged data CSV and compute monthly averages.
+
+    Args:
+        input_path (str): Path to the input CSV file.
+
+    Returns:
+        pd.DataFrame: Summary with monthly averages of energy and temperature.
     """
+    logger.info(f"Loading data from: {input_path}")
     df = pd.read_csv(input_path)
 
+    logger.info("Calculating monthly averages.")
     summary = df.groupby('month', as_index=False).agg({
         'monthly_energy_MWh': 'mean',
         'temp': 'mean'
@@ -26,11 +49,16 @@ def load_and_summarize(input_path):
 
 def plot_energy_vs_temp(summary_df, output_path):
     """
-    Create a dual-axis bar (energy) + line (temperature) plot.
+    Generate a dual-axis bar and line plot.
+
+    Args:
+        summary_df (pd.DataFrame): Dataframe with monthly energy and temperature.
+        output_path (str): Path to save the resulting PNG image.
     """
+    logger.info(f"Generating plot and saving to: {output_path}")
+
     fig, ax1 = plt.subplots(figsize=(10, 6))
 
-    # Bar plot for energy usage
     sns.barplot(
         x='month',
         y='monthly_energy_MWh',
@@ -42,7 +70,6 @@ def plot_energy_vs_temp(summary_df, output_path):
     ax1.set_xlabel('Month')
     ax1.tick_params(axis='y', labelcolor='blue')
 
-    # Line plot for temperature
     ax2 = ax1.twinx()
     sns.lineplot(
         x='month',
@@ -58,21 +85,43 @@ def plot_energy_vs_temp(summary_df, output_path):
     plt.title('Average Monthly Energy vs Temperature')
     plt.tight_layout()
     plt.savefig(output_path)
-    print(f"✔ Plot saved to {output_path}")
+
+    logger.info(f"Plot saved to {output_path}")
 
 
 def main():
     """
-    Main function to coordinate loading, processing, and plotting.
+    Parse arguments and run the plotting pipeline.
     """
-    input_csv = "data/merged/merged_data.csv"
-    output_plot = "results/monthly_energy_temp_dual_axis.png"
+    parser = argparse.ArgumentParser(
+        description="Plot energy vs. temperature trends."
+    )
+    parser.add_argument(
+        "--input_file",
+        type=str,
+        required=True,
+        help="Path to the merged input CSV file."
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        required=True,
+        help="Path to save the output PNG plot."
+    )
+    args = parser.parse_args()
 
-    os.makedirs("results", exist_ok=True)
+    os.makedirs(os.path.dirname(args.output), exist_ok=True)
+    logger.info(
+        f"Ensured output directory "
+        f"'{os.path.dirname(args.output)}' exists."
+    )
 
-    summary = load_and_summarize(input_csv)
-    plot_energy_vs_temp(summary, output_plot)
+    summary = load_and_summarize(args.input_file)
+    plot_energy_vs_temp(summary, args.output)
 
 
 if __name__ == "__main__":
+    setup_workflow_logging()
+    logger.info("Starting analyze_monthly_energy_vs_temp.py script.")
     main()
+    logger.info("Finished analyze_monthly_energy_vs_temp.py script.")
