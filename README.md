@@ -22,7 +22,7 @@ This project investigates the relationship between **monthly energy consumption*
 ```plaintext
 ├── config/                  # Configuration YAMLs
 ├── data/                    # Input and intermediate data
-├── docs/                    # Diagrams and supporting documentation
+├── docs/                    # Diagrams and requirements documentation
 ├── logs/                    # Logging scripts and logs
 ├── results/                 # Final visualizations
 ├── tests/                   # Unit tests
@@ -31,10 +31,9 @@ This project investigates the relationship between **monthly energy consumption*
 │   ├── rules/               # Snakemake rules
 │   ├── scripts/             # Python scripts called by rules
 │   └── Snakefile            # Entry point for Snakemake
-├── dag.dot                  # DAG file
-├── workflow_dag.png         # DAG visual output
-├── requirements.md
 ├── .gitignore
+├── CONDUCT.md
+├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
@@ -123,6 +122,8 @@ Ensure that `graphviz` is installed for the `dot` command to work.
 - seaborn
 - snakemake
 - graphviz
+- argparse
+- logging
 ```
 
 ---
@@ -142,7 +143,7 @@ pytest tests/
 ```
 
 <p align="center">
-  <img src="workflow_dag.png" width="600" alt="Workflow DAG" />
+  <img src="docs/workflow_dag.png" width="600" alt="Workflow DAG" />
 </p>
 
 
@@ -158,8 +159,11 @@ pytest tests/
 
 ## 📚 Data Source
 
-Climate data from the **DWD Climate Data Center (CDC)**:  
+Climate data from the **DWD Climate Data Center (CDC)** portal:  
 https://opendata.dwd.de/climate_environment/CDC/
+
+Energy Consumption data from the **Open Power System Data (OPSD)** portal:
+https://data.open-power-system-data.org/
 
 ---
 
