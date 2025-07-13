@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
 
 """
 analyze_temp_vs_energy.py
@@ -23,11 +25,18 @@ import pandas as pd
 import seaborn as sns
 from scipy.stats import pearsonr, linregress
 
-# Allow importing from logs/
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+# --- Configure import path for logging setup ---
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
 
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+# Import logging setup from logs/
 from logs.workflow_logging_config import setup_workflow_logging
 
+# Set up logger
+logger = logging.getLogger(__name__)
 
 def load_data(path):
     """Load merged dataset from a CSV file.
@@ -41,12 +50,12 @@ def load_data(path):
     Raises:
         RuntimeError: If file reading fails.
     """
-    logger.info(f"Loading data from: {path}")
+    logger.info("Loading data from: %s", path)
     try:
         return pd.read_csv(path)
     except Exception as e:
-        logger.error(f"Failed to load input file: {e}")
-        raise RuntimeError(f"Failed to load input file: {e}")
+        logger.error("Failed to load input file: %s", e)
+        raise RuntimeError("Failed to load input file") from e
 
 
 def plot_relationship(df, output_path):
@@ -70,8 +79,9 @@ def plot_relationship(df, output_path):
     corr, pval = pearsonr(df['temp'], df['monthly_energy_MWh'])
     slope, intercept, r_value, _, _ = linregress(df['temp'], df['monthly_energy_MWh'])
 
-    logger.info(f"Pearson correlation: {corr:.3f} (p={pval:.3g})")
-    logger.info(f"Linear regression: y = {slope:.3f}x + {intercept:.2f} (R²={r_value**2:.3f})")
+    logger.info("Pearson correlation: %.3f (p=%.3g)", corr, pval)
+    logger.info("Linear regression: y = %.3fx + %.2f (R²=%.3f)", slope, intercept, r_value**2)
+
 
     logger.info("Generating plot.")
     plt.figure(figsize=(10, 6))
@@ -90,15 +100,12 @@ def plot_relationship(df, output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     plt.savefig(output_path, dpi=300)
     plt.close()
-    logger.info(f"Plot saved to: {output_path}")
+    logger.info("Plot saved to: %s", output_path)
 
 
 def main():
     """Parse arguments and run the analysis."""
     setup_workflow_logging()
-    global logger
-    logger = logging.getLogger('workflow_logger')
-
     parser = argparse.ArgumentParser(description="Analyze temp vs energy consumption.")
     parser.add_argument('--input_file', required=True, help="Path to merged data CSV")
     parser.add_argument('--output', required=True, help="Path to save output plot image")

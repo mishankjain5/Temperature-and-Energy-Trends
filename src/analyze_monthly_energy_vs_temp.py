@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
+
 """
 Generate a dual-axis chart of average monthly energy consumption and
 temperature. Saves the output plot as a PNG image.
@@ -19,6 +23,7 @@ project_root = os.path.dirname(script_dir)
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+# Import logging setup from logs/
 from logs.workflow_logging_config import setup_workflow_logging
 
 # Set up logger
@@ -35,7 +40,7 @@ def load_and_summarize(input_path):
     Returns:
         pd.DataFrame: Summary with monthly averages of energy and temperature.
     """
-    logger.info(f"Loading data from: {input_path}")
+    logger.info("Loading data from: %s", input_path)
     df = pd.read_csv(input_path)
 
     logger.info("Calculating monthly averages.")
@@ -55,9 +60,9 @@ def plot_energy_vs_temp(summary_df, output_path):
         summary_df (pd.DataFrame): Dataframe with monthly energy and temperature.
         output_path (str): Path to save the resulting PNG image.
     """
-    logger.info(f"Generating plot and saving to: {output_path}")
+    logger.info("Generating plot and saving to: %s", output_path)
 
-    fig, ax1 = plt.subplots(figsize=(10, 6))
+    _, ax1 = plt.subplots(figsize=(10, 6))
 
     sns.barplot(
         x='month',
@@ -86,7 +91,7 @@ def plot_energy_vs_temp(summary_df, output_path):
     plt.tight_layout()
     plt.savefig(output_path)
 
-    logger.info(f"Plot saved to {output_path}")
+    logger.info("Plot saved to: %s", output_path)
 
 
 def main():
@@ -112,8 +117,8 @@ def main():
 
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     logger.info(
-        f"Ensured output directory "
-        f"'{os.path.dirname(args.output)}' exists."
+        "Ensured output directory '%s' exists.",
+        os.path.dirname(args.output)
     )
 
     summary = load_and_summarize(args.input_file)

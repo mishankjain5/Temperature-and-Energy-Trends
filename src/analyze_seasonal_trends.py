@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
 
 """
 analyze_seasonal_trends.py
@@ -8,7 +10,9 @@ categorizes each entry by season, computes seasonal averages, and plots
 seasonal trends in energy consumption and temperature.
 
 Usage:
-    python src/analyze_seasonal_trends.py --input_file data/merged/merged_data.csv --output results/seasonal_trends.png
+    python src/analyze_seasonal_trends.py 
+    --input_file data/merged/merged_data.csv 
+    --output results/seasonal_trends.png
 """
 
 import argparse
@@ -20,11 +24,18 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-# Allow importing from logs/
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+# --- Configure import path for logging setup ---
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
 
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+# Import logging setup from logs/
 from logs.workflow_logging_config import setup_workflow_logging
 
+# Set up logger
+logger = logging.getLogger(__name__)
 
 def assign_season(month):
     """Return the season corresponding to the given month number.
@@ -37,12 +48,11 @@ def assign_season(month):
     """
     if month in [12, 1, 2]:
         return 'Winter'
-    elif month in [3, 4, 5]:
+    if month in [3, 4, 5]:
         return 'Spring'
-    elif month in [6, 7, 8]:
+    if month in [6, 7, 8]:
         return 'Summer'
-    else:
-        return 'Fall'
+    return 'Fall'
 
 
 def analyze(input_path, output_path):
@@ -52,7 +62,7 @@ def analyze(input_path, output_path):
         input_path (str): Path to the input CSV file.
         output_path (str): Path to save the output plot.
     """
-    logger.info(f"Reading input CSV: {input_path}")
+    logger.info("Reading input CSV: %s" , input_path)
     df = pd.read_csv(input_path)
 
     logger.info("Assigning seasons based on month column.")
@@ -86,14 +96,15 @@ def analyze(input_path, output_path):
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     plt.savefig(output_path)
-    logger.info(f"Plot saved to {output_path}")
+    logger.info("Plot saved to '%s'", output_path)
 
 
 if __name__ == "__main__":
     setup_workflow_logging()
     logger = logging.getLogger('workflow_logger')
 
-    parser = argparse.ArgumentParser(description="Analyze and plot seasonal energy and temperature trends.")
+    parser = argparse.ArgumentParser(description="Analyze and plot " \
+    "seasonal energy and temperature trends.")
     parser.add_argument("--input_file", required=True,
                         help="Path to merged_data.csv")
     parser.add_argument("--output", required=True,

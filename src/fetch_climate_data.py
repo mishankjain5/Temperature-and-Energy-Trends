@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
 
 """
 fetch_climate_data.py
@@ -17,11 +19,14 @@ import sys
 
 import pandas as pd
 
-# Allow importing from logs/
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+# Enable import of custom logger config
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
-from logs.workflow_logging_config import setup_workflow_logging
-
+from logs.workflow_logging_config import setup_workflow_logging  # noqa: E402
+logger = logging.getLogger(__name__)
 
 def fetch_climate_data(output_dir):
     """Download and save raw monthly temperature data from DWD.
@@ -29,7 +34,7 @@ def fetch_climate_data(output_dir):
     Args:
         output_dir (str): Path to the directory where monthly CSV files will be saved.
     """
-    logger.info(f"Creating output directory: {output_dir}")
+    logger.info("Creating output directory: %s", output_dir)
     os.makedirs(output_dir, exist_ok=True)
 
     base_url = (
@@ -39,7 +44,7 @@ def fetch_climate_data(output_dir):
 
     for month in range(1, 13):
         url = base_url.format(month)
-        logger.info(f"Fetching data for month {month:02d} from: {url}")
+        logger.info("Fetching data for month %02d from: %s", month, url)
 
         try:
             df_raw = pd.read_csv(
@@ -52,18 +57,14 @@ def fetch_climate_data(output_dir):
 
             raw_path = os.path.join(output_dir, f"month_{month:02d}_raw.csv")
             df_raw.to_csv(raw_path, index=False)
-            logger.info(f"Saved raw data: {raw_path}")
+            logger.info("Saved raw data: %s", raw_path)
 
-        except Exception as e:
-            logger.error(f"Failed to fetch or save data for month {month:02d}: {e}")
-
+        except (pd.errors.ParserError, FileNotFoundError, IOError) as e:
+            logger.error("Failed to fetch or save data for month %02d: %s", month, str(e))
 
 def main():
     """Parse command-line arguments and initiate data fetching."""
     setup_workflow_logging()
-    global logger
-    logger = logging.getLogger('workflow_logger')
-
     parser = argparse.ArgumentParser(
         description="Fetch monthly climate data from the DWD CDC OpenData API."
     )

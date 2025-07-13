@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
 
 """
 merge_data.py
@@ -8,8 +10,8 @@ typically climate and energy data.
 
 Example:
     python src/merge_data.py \
-        --input_file1 data/climate_data.csv \
-        --input_file2 data/energy_data.csv \
+        --input_file1 data/processed/climate_data.csv \
+        --input_file2 data/processed/energy_data.csv \
         --output data/merged/merged_data.csv
 """
 
@@ -20,11 +22,15 @@ import sys
 
 import pandas as pd
 
-# Allow importing from logs/
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+# Enable import of custom logger config
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
-from logs.workflow_logging_config import setup_workflow_logging
+from logs.workflow_logging_config import setup_workflow_logging  # noqa: E402
 
+logger = logging.getLogger(__name__)
 
 def load_data(input_file1, input_file2):
     """Load two CSV files into DataFrames.
@@ -39,15 +45,15 @@ def load_data(input_file1, input_file2):
     Raises:
         RuntimeError: If file reading fails.
     """
-    logger.info(f"Loading input files:\n 1. {input_file1}\n 2. {input_file2}")
+    logger.info("Loading input files:\n 1. %s\n 2. %s", input_file1, input_file2)
     try:
         df1 = pd.read_csv(input_file1)
         df2 = pd.read_csv(input_file2)
         logger.info("Files loaded successfully.")
         return df1, df2
     except Exception as e:
-        logger.error(f"Error loading input files: {e}")
-        raise RuntimeError(f"Error loading input files: {e}")
+        logger.error("Error loading input files: %s", e)
+        raise RuntimeError("Error loading input files") from e
 
 
 def merge_data(df1, df2):
@@ -62,7 +68,7 @@ def merge_data(df1, df2):
     """
     logger.info("Merging datasets on ['year', 'month'].")
     merged_df = pd.merge(df2, df1, on=["year", "month"], how="inner")
-    logger.info(f"Merged DataFrame shape: {merged_df.shape}")
+    logger.info("Merged DataFrame shape: %s", merged_df.shape)
     return merged_df
 
 
@@ -76,22 +82,19 @@ def save_data(df, output_path):
     Raises:
         RuntimeError: If saving fails.
     """
-    logger.info(f"Saving merged data to: {output_path}")
+    logger.info("Saving merged data to: %s", output_path)
     try:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         df.to_csv(output_path, index=False)
         logger.info("File saved successfully.")
     except Exception as e:
-        logger.error(f"Error saving output file: {e}")
-        raise RuntimeError(f"Error saving output file: {e}")
+        logger.error("Error saving output file: %s", e)
+        raise RuntimeError("Error saving output file") from e
 
 
 def main():
     """Parse command-line arguments and run the merge process."""
     setup_workflow_logging()
-    global logger
-    logger = logging.getLogger('workflow_logger')
-
     parser = argparse.ArgumentParser(description="Merge two datasets on 'year' and 'month'.")
     parser.add_argument(
         "--input_file1",

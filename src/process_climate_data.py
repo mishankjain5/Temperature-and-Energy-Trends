@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
 
 """
 process_climate_data.py
@@ -8,8 +10,8 @@ Cleans and merges them into a single CSV.
 
 Example usage:
     python src/process_climate_data.py \
-        --input_file data/climate_raw/ \
-        --output data/climate_combined.csv
+        --input_file data/raw/climate \
+        --output data/processed/climate_data.csv
 """
 
 import argparse
@@ -19,11 +21,15 @@ import sys
 
 import pandas as pd
 
-# Allow importing from logs/
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+# Enable import of custom logger config
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
-from logs.workflow_logging_config import setup_workflow_logging
+from logs.workflow_logging_config import setup_workflow_logging  # noqa: E402
 
+logger = logging.getLogger(__name__)
 
 def process_climate_data(input_dir, output_path):
     """Read and clean raw monthly climate data, then merge into a single file.
@@ -36,7 +42,7 @@ def process_climate_data(input_dir, output_path):
     Raises:
         RuntimeError: If no valid data files are found.
     """
-    logger.info(f"Processing climate data from directory: {input_dir}")
+    logger.info("Processing climate data from directory: %s", input_dir)
     monthly_dfs = []
 
     for month in range(1, 13):
@@ -45,17 +51,17 @@ def process_climate_data(input_dir, output_path):
             try:
                 df = pd.read_csv(file_path)
                 if "Jahr" not in df.columns or "Deutschland" not in df.columns:
-                    logger.warning(f"Skipping {file_path}: missing expected columns.")
+                    logger.warning("Skipping %s: missing expected columns.", file_path)
                     continue
                 df = df[["Jahr", "Deutschland"]]
                 df.columns = ["year", "temp"]
                 df["month"] = month
                 monthly_dfs.append(df)
-                logger.info(f"Processed file for month {month:02d}")
-            except Exception as e:
-                logger.error(f"Error reading {file_path}: {e}")
+                logger.info("Processed file for month %02d", month)
+            except (pd.errors.ParserError, FileNotFoundError, OSError, UnicodeDecodeError) as e:
+                logger.error("Error reading %s: %s", file_path, str(e))
         else:
-            logger.warning(f"File not found: {file_path}")
+            logger.warning("File not found: %s", file_path)
 
     if not monthly_dfs:
         logger.error("No valid monthly files found. Aborting.")
@@ -67,18 +73,15 @@ def process_climate_data(input_dir, output_path):
     try:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         df_all.to_csv(output_path, index=False)
-        logger.info(f"Saved cleaned climate data to {output_path}")
-    except Exception as e:
-        logger.error(f"Error saving combined climate data: {e}")
-        raise RuntimeError(f"Could not write output file: {e}")
+        logger.info("Saved cleaned climate data to %s", output_path)
+    except (OSError, IOError) as e:
+        logger.error("Error saving combined climate data: %s", str(e))
+        raise RuntimeError("Could not write output file") from e
 
 
 def main():
     """Parse arguments and run climate data processing."""
     setup_workflow_logging()
-    global logger
-    logger = logging.getLogger('workflow_logger')
-
     parser = argparse.ArgumentParser(
         description="Process and merge raw climate CSV files."
     )

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# pylint: disable=import-error, wrong-import-position
+# pylint: disable=duplicate-code
 
 """
 process_energy_data.py
@@ -16,13 +18,17 @@ import argparse
 import logging
 import os
 import sys
-
 import pandas as pd
 
 # Enable import of custom logger config
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-from logs.workflow_logging_config import setup_workflow_logging
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
+from logs.workflow_logging_config import setup_workflow_logging  # noqa: E402
+
+logger = logging.getLogger(__name__)
 
 def process_energy_data(input_file, output_path):
     """Convert hourly energy load (MW) to monthly total energy (MWh).
@@ -34,7 +40,7 @@ def process_energy_data(input_file, output_path):
     Raises:
         RuntimeError: If processing or saving fails.
     """
-    logger.info(f"Loading raw energy data from: {input_file}")
+    logger.info("Loading raw energy data from: %s", input_file)
     try:
         df = pd.read_csv(
             input_file,
@@ -44,8 +50,8 @@ def process_energy_data(input_file, output_path):
             na_values=["", "nan"]
         )
     except Exception as e:
-        logger.error(f"Failed to read input file: {e}")
-        raise RuntimeError(f"Could not read input file: {e}")
+        logger.error("Failed to read input file: %s", e)
+        raise RuntimeError("Could not read input file") from e
 
     try:
         df_de = df[["DE_load_actual_entsoe_transparency"]].copy()
@@ -65,18 +71,15 @@ def process_energy_data(input_file, output_path):
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         monthly_energy.to_csv(output_path, index=False)
 
-        logger.info(f"Saved processed monthly energy data to {output_path}")
+        logger.info("Saved processed monthly energy data to %s", output_path)
     except Exception as e:
-        logger.error(f"Error processing energy data: {e}")
-        raise RuntimeError(f"Data processing failed: {e}")
+        logger.error("Error processing energy data: %s", e)
+        raise RuntimeError("Data processing failed") from e
 
 
 def main():
     """Parse command-line arguments and run energy data processing."""
     setup_workflow_logging()
-    global logger
-    logger = logging.getLogger("workflow_logger")
-
     parser = argparse.ArgumentParser(
         description="Convert hourly energy data to monthly totals (MWh)."
     )

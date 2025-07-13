@@ -1,11 +1,13 @@
+# pylint: disable=import-error, wrong-import-position
+
 """Unit tests for analyze_temp_vs_energy.py"""
 
 import os
 import sys
 import pandas as pd
-from analyze_temp_vs_energy import plot_relationship
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+from analyze_temp_vs_energy import plot_relationship
 
 def test_plot_relationship_creates_output(tmp_path):
     """Test that the temperature vs energy plot is created and non-empty."""

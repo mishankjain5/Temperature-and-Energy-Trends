@@ -1,11 +1,13 @@
+# pylint: disable=import-error, wrong-import-position
+
 """Unit tests for merge_data.py"""
 
 import os
 import sys
 import pandas as pd
-from merge_data import merge_data
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+from merge_data import merge_data
 
 def test_merge_data_on_year_and_month():
     """Test that merge_data correctly merges on year and month."""

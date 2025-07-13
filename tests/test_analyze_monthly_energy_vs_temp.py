@@ -1,11 +1,13 @@
+# pylint: disable=import-error, wrong-import-position
+
 """Unit tests for analyze_monthly_energy_vs_temp.py"""
 
 import os
 import sys
 import pandas as pd
-from analyze_monthly_energy_vs_temp import load_and_summarize, plot_energy_vs_temp
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+from analyze_monthly_energy_vs_temp import load_and_summarize, plot_energy_vs_temp
 
 def test_load_and_summarize_returns_monthly_averages(tmp_path):
     """Test that load_and_summarize correctly computes monthly averages."""

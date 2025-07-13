@@ -1,13 +1,15 @@
+# pylint: disable=import-error, wrong-import-position
+
 """Unit tests for analyze_seasonal_trends.py"""
 
 import os
 import sys
 import pandas as pd
 import matplotlib
-from analyze_seasonal_trends import analyze
 matplotlib.use("Agg")
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+from analyze_seasonal_trends import analyze
 
 def test_analyze_seasonal_trends_creates_plot(tmp_path):
     """Test that the seasonal trends plot is created and non-empty."""

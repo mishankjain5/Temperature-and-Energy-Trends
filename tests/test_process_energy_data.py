@@ -1,12 +1,14 @@
+# pylint: disable=import-error, wrong-import-position
+
 """Unit tests for process_energy_data.py"""
 
 import os
 import sys
 from io import StringIO
 import pandas as pd
-from process_energy_data import process_energy_data
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+from process_energy_data import process_energy_data
 
 def test_process_energy_data(tmp_path):
     """Test that process_energy_data computes monthly aggregates correctly."""
