@@ -19,3 +19,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----------------------------------------------------------------------
+Third-Party Data Licensing Notice:
+
+This repository includes external datasets, which are subject to their own
+licenses and terms of use:
+
+1. **Climate Data**
+   - Source: Deutscher Wetterdienst (DWD) – Climate Data Center (CDC)
+   - License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   - Terms: https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.pdf
+
+2. **Energy Data**
+   - Source: Open Power System Data (OPSD) – Time Series dataset
+   - Version: 2020-10-06
+   - DOI: https://doi.org/10.25832/time_series/2020-10-06
+   - Attribution Required:
+     "Open Power System Data. 2020. Data Package Time series. Version 2020-10-06.
+      https://doi.org/10.25832/time_series/2020-10-06. (Primary data from various sources,
+      for a complete list see URL)."
+
+Please ensure proper attribution and adherence to the respective licenses when reusing or distributing this data.
