@@ -29,6 +29,7 @@ rule clean:
         "del data\\raw\\climate\\ 2>nul & "
         "del results\\*.png 2>nul & "
         "del workflow_dag.png 2>nul & "
-        "del dag.dot 2>nul & "
-        "rmdir /s /q .snakemake 2>nul"
+        "del dag.dot 2>nul"
+        
+
 

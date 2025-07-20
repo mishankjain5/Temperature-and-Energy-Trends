@@ -9,6 +9,18 @@ This project investigates the relationship between **monthly energy consumption*
 
 ---
 
+## 🧠 Research Question
+
+> How does temperature variation influence household electricity consumption in Germany over the years?
+
+> What are the seasonal trends in energy consumption in Germany? Are there any patterns?
+
+> How does the average monthly energy consumption and the temperature variation correlate?
+
+Using climate and energy data, we explore correlations and seasonal trends to answer this.
+
+---
+
 ## 🖼️ Sample Output
 
 <p align="center">
@@ -22,17 +34,20 @@ This project investigates the relationship between **monthly energy consumption*
 ```plaintext
 ├── config/                  # Configuration YAMLs
 ├── data/                    # Input and intermediate data
+│   ├── raw/                 # Raw climate and energy input
+│   ├── processed/           # Cleaned monthly data
+│   └── merged/              # Merged dataset
 ├── docs/                    # Diagrams and supporting documentation
-├── logs/                    # Logging scripts and logs
+├── logs/                    # Logging configuration and logs
 ├── results/                 # Final visualizations
-├── tests/                   # Unit tests
+├── tests/                   # Unit tests for each workflow step
 ├── workflow/
-│   ├── envs/                # Conda environments
-│   ├── rules/               # Snakemake rules
-│   ├── scripts/             # Python scripts called by rules
-│   └── Snakefile            # Entry point for Snakemake
-├── dag.dot                  # DAG file
-├── workflow_dag.png         # DAG visual output
+│   ├── envs/                # Conda environments for each rule
+│   ├── rules/               # Modular Snakemake rules
+│   ├── scripts/             # Python scripts called by Snakemake
+│   └── Snakefile            # Workflow entrypoint
+├── dag.dot                  # DAG file generated from the workflow
+├── workflow_dag.png         # Visual representation of workflow
 ├── requirements.md
 ├── .gitignore
 ├── LICENSE
@@ -59,57 +74,82 @@ This project investigates the relationship between **monthly energy consumption*
 | `results/monthly_energy_temp_dual_axis.png`   | Dual-axis view of monthly comparison     |
 
 ---
+# 🚀 How to Run This Project from Scratch
 
-## 🛠️ Installation
+## 🔁 Step 1: Clone the Repository
 
 ```bash
-# Create and activate Python virtual environment
-python -m venv venv
-source venv/bin/activate       # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+git clone https://gitup.uni-potsdam.de/YOUR_USERNAME/rse_project2
+cd rse_project2
 ```
+
 ---
 
-## ⚙️ Installation (Using Conda)
+## 🐍 Step 2: Install Conda and Snakemake
 
-To get started, create a new environment with **Snakemake** using `conda`:
+Make sure [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda](https://www.anaconda.com/) is installed.
+
+Then, create a base environment for Snakemake:
 
 ```bash
-# Create a conda environment with Snakemake
 conda create -n snakemake -c conda-forge snakemake
-
-# Activate the environment
 conda activate snakemake
 ```
 
-All the environment-specific dependencies will be automatically handled via individual YAML files in the `workflow/envs/` directory during execution.
+---
+
+## 🧰 Step 3: Install Graphviz (for DAG rendering)
+
+If not already installed:
+
+```bash
+conda install -c conda-forge graphviz
+```
 
 ---
 
-## 🔧 How to Run
+## 🧪 Step 4: Run Tests (optional, to verify modules)
 
-Once the environment is activated, run the workflow with:
+```bash
+pytest tests/
+```
+
+---
+
+## ⚙️ Step 5: Run the Workflow
+
+This will:
+- Download climate data
+- Process climate and energy datasets
+- Merge and clean them
+- Generate all visualizations
+- Log each step in `logs/workflow.log`
 
 ```bash
 snakemake --use-conda --cores 1
 ```
 
-Snakemake will:
+---
 
-- Fetch and process climate and energy data  
-- Merge datasets  
-- Generate visualizations  
-- Log each step in `logs/workflow.log`  
+## 🔄 Step 6: Generate the Workflow DAG
 
-To visualize the workflow DAG:
+To create the DAG image of your pipeline:
 
 ```bash
 snakemake --dag --configfile config/config.yaml | dot -Tpng > workflow_dag.png
 ```
-Ensure that `graphviz` is installed for the `dot` command to work.
 
+---
+
+## 🧼 Optional: Clean All Outputs
+
+To remove generated outputs and reset the workflow:
+
+```bash
+snakemake clean --cores 1
+```
+
+> ✅ This will **preserve conda environments** so reruns are faster.
 ---
 
 ### 📦 Dependencies
@@ -125,14 +165,6 @@ Ensure that `graphviz` is installed for the `dot` command to work.
 - graphviz
 ```
 
----
-
-### 🧪 Running Tests
-
-```bash
-# Run all tests using pytest
-pytest tests/
-```
 ---
 
 ### 📉 Sample DAG Plot
@@ -160,6 +192,9 @@ pytest tests/
 
 Climate data from the **DWD Climate Data Center (CDC)**:  
 https://opendata.dwd.de/climate_environment/CDC/
+
+Energy Consumption data from the **Open Power System Data (OPSD) portal**:
+https://data.open-power-system-data.org/
 
 ---
 
