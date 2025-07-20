@@ -14,7 +14,7 @@ logs/workflow.log
 logs/.logs_cleared
 
 # Results (ignore all generated outputs)
-results/
+results/*.png
 
 # Snakemake metadata
 .snakemake/
