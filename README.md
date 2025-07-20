@@ -50,6 +50,8 @@ Using climate and energy data, we explore correlations and seasonal trends to an
 ├── workflow_dag.png         # Visual representation of workflow
 ├── requirements.md
 ├── .gitignore
+├── CONDUCT.md
+├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
@@ -163,6 +165,8 @@ snakemake clean --cores 1
 - seaborn
 - snakemake
 - graphviz
+- argparse
+- logging
 ```
 
 ---
@@ -174,7 +178,7 @@ snakemake clean --cores 1
 ```
 
 <p align="center">
-  <img src="workflow_dag.png" width="600" alt="Workflow DAG" />
+  <img src="docs/workflow_dag.png" width="600" alt="Workflow DAG" />
 </p>
 
 
@@ -190,7 +194,7 @@ snakemake clean --cores 1
 
 ## 📚 Data Source
 
-Climate data from the **DWD Climate Data Center (CDC)**:  
+Climate data from the **DWD Climate Data Center (CDC)** portal:  
 https://opendata.dwd.de/climate_environment/CDC/
 
 Energy Consumption data from the **Open Power System Data (OPSD) portal**:

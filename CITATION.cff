@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "rse_project2"
+version: "1.0.0"
+authors:
+  - family-names: "Jadhav"
+    given-names: "Ishali"
+    affiliation: "Universität Potsdam"
+  - family-names: "Jain"
+    given-names: "Mishank"
+    affiliation: "Universität Potsdam"
+  - family-names: "Patil"
+    given-names: "Vedant"
+    affiliation: "Universität Potsdam"
+date-released: 2025-07-20
+repository-code: "https://gitup.uni-potsdam.de/jadhav1/rse_project2"
+keywords:
+  - research software engineering
+  - Python
+  - data analysis
+  - Snakemake
