@@ -19,6 +19,8 @@ This project investigates the relationship between **monthly energy consumption*
 
 Using climate and energy data, we explore correlations and seasonal trends to answer this.
 
+**Read the full detailed analysis**: [Analysis Report](results/analysis_report.md)
+
 ---
 
 ## 🖼️ Sample Output
@@ -69,11 +71,12 @@ Using climate and energy data, we explore correlations and seasonal trends to an
 
 ## 🧪 Key Outputs
 
-| File                                | Description                              |
-|-------------------------------------|------------------------------------------|
-| `results/temp_energy_relationship.png`         | Correlation between temp & energy        |
+| File                                          | Description                              |
+|-----------------------------------------------|------------------------------------------|
+| `results/temp_energy_relationship.png`        | Correlation between temp & energy        |
 | `results/seasonal_trends.png`                 | Energy consumption by season             |
 | `results/monthly_energy_temp_dual_axis.png`   | Dual-axis view of monthly comparison     |
+| `analysis_report.md`                          | Full write-up of the statistical analysis|
 
 ---
 
